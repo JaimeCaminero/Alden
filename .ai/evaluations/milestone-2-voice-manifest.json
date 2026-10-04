@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "purpose": "ALDEN Milestone 2 local voice evaluation",
+  "cache_root": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\models",
+  "disk_budget_gib": 12,
+  "measured_cache_gib_after_parler": 10.66,
+  "measured_cache_gib_after_piper_alan": 10.719,
+  "measured_cache_bytes_after_melotts": 12170449596,
+  "measured_cache_gib_after_melotts": 11.334,
+  "measured_cache_bytes_after_melotts_removal": 11508935904,
+  "measured_cache_gib_after_melotts_removal": 10.72,
+  "melotts_model_cache_removed_bytes": 661513692,
+  "melotts_demo_removed_bytes": 604518,
+  "melotts_source_clone_removed_bytes": 22691983,
+  "rejected_or_superseded_audio_wavs_removed": 5,
+  "estimated_audio_bytes_freed": 1754534,
+  "download_policy": {
+    "sequential": true,
+    "require_free_space_check": true,
+    "preserve_rejected_models": true,
+    "delete_rejected_models_requires_explicit_user_approval": true
+  },
+  "tts_candidates": [
+    {
+      "id": "tts-01-kokoro",
+      "model": "hexgrad/Kokoro-82M",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "source_revision": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
+      "license": "Apache-2.0",
+      "voices": {
+        "en-gb": ["bm_fable", "bm_george"]
+      },
+      "runtime": "kokoro",
+      "python_runtime": "3.12",
+      "installation_note": "Install the pinned official source separately from its published PyPI metadata, then resolve current runtime dependencies.",
+      "status": "smoke_passed_en_gb_es_voice_rejected_by_user"
+    },
+    {
+      "id": "tts-02-qwen3",
+      "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "source_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+      "license": "Apache-2.0",
+      "runtime": "qwen-tts",
+      "runtime_version": "0.1.1",
+      "python_runtime": "3.12",
+      "torch_version": "2.14.1+cpu",
+      "transformers_version": "4.57.3",
+      "speaker_tested": "Ryan (native English speaker)",
+      "status": "cpu_smoke_slow_es_es_rejected_by_user_latin_american_en_gb_not_evaluated"
+    },
+    {
+      "id": "tts-03-chatterbox",
+      "model": "ResembleAI/Chatterbox-Multilingual-TTS",
+      "source": "https://github.com/resemble-ai/chatterbox",
+      "license": "verify_model_weights_before_download",
+      "runtime": "chatterbox-tts",
+      "python_runtime": "3.12",
+      "exclusion_reason": "The documented multilingual inference flow requires reference audio; voice cloning is out of scope for this milestone.",
+      "evidence": "https://github.com/resemble-ai/chatterbox/blob/master/src/chatterbox/mtl_tts.py",
+      "status": "excluded_voice_reference_audio_required_voice_cloning_out_of_scope"
+    },
+    {
+      "id": "tts-04-piper",
+      "model": "rhasspy/piper-voices",
+      "source": "https://huggingface.co/rhasspy/piper-voices",
+      "source_revision": "v1.0.0",
+      "runtime_version": "1.8.0",
+      "license": "runtime GPL-3.0; voice artifact metadata MIT; training dataset license varies by voice",
+      "sha256": {
+        "es_ES-davefx-medium.onnx": "6658b03b1a6c316ee4c265a9896abc1393353c2d9e1bca7d66c2c442e222a917",
+        "es_ES-sharvard-medium.onnx": "40febfb1679c69a4505ff311dc136e121e3419a13a290ef264fdf43ddedd0fb1",
+        "en_GB-alan-medium.onnx": "0a309668932205e762801f1efc2736cd4b0120329622adf62be09e56339d3330"
+      },
+      "voice_licenses": {
+        "es-ES-davefx-medium": {
+          "model_artifact_metadata": "MIT",
+          "training_dataset": "CC0"
+        },
+        "es-ES-sharvard-medium": {
+          "model_artifact_metadata": "MIT",
+          "training_dataset": "CC-BY-3.0"
+        },
+        "en-GB-alan-medium": {
+          "model_artifact_metadata": "MIT",
+          "training_dataset": "See upstream voice card/source; verify before adoption",
+          "training_dataset_source": "https://github.com/MycroftAI/mimic3-voices/blob/master/voices/en_UK/apope_low"
+        }
+      },
+      "voices": {
+        "es-ES": ["davefx-medium", "sharvard-medium"],
+        "en-GB": ["alan-medium"]
+      },
+      "runtime": "piper",
+      "python_runtime": "3.12",
+      "status": "sharvard_user_favorite_provisional_pending_other_candidates"
+    },
+    {
+      "id": "tts-05-sanotts",
+      "model": "ampixa/sanoTTS",
+      "source": "https://huggingface.co/ampixa/sanoTTS",
+      "license": "GPL-3.0",
+      "voice": "robot",
+      "runtime": "sanotts",
+      "python_runtime": "3.12",
+      "exclusion_reason": "Not a quality rejection: the Python package supports other voices, but this 567,008-parameter robot artifact is listed as int8 for ESP32-S3 and is not packaged among the Python-downloadable voices. It is en-US, with no published listening/quality metrics for robot.",
+      "evidence": [
+        "https://huggingface.co/ampixa/sanoTTS",
+        "https://github.com/Ampixa/sanoTTS/blob/master/README.md"
+      ],
+      "status": "not_evaluated_robot_mcu_artifact_not_packaged_en_us_not_en_gb"
+    },
+    {
+      "id": "tts-06-parler-mini-v1.1",
+      "model": "parler-tts/parler-tts-mini-v1.1",
+      "source": "https://huggingface.co/parler-tts/parler-tts-mini-v1.1",
+      "source_revision": "fbb2dd281092c5b414ef29cf9d8895f386f1feef",
+      "license": "Apache-2.0",
+      "model_size_gb": 3.76,
+      "model_size_bytes": 3751321772,
+      "model_sha256": "F85ED0A4953B28F0BD9D3CEC9F0E035DF2936BA97646F315F54B42BF6BA6D0F9",
+      "model_cache_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\models\\models--parler-tts--parler-tts-mini-v1.1\\snapshots\\fbb2dd281092c5b414ef29cf9d8895f386f1feef",
+      "runtime": "parler-tts",
+      "runtime_version": "0.2.2",
+      "runtime_source": "https://github.com/huggingface/parler-tts/tree/d108732cd57788ec86bc857d99a6cabd66663d68",
+      "runtime_revision": "d108732cd57788ec86bc857d99a6cabd66663d68",
+      "audio_tools_revision": "348ebf2034ce24e2a91a553e3171cb00c0c71678",
+      "python_runtime": "3.12",
+      "torch_version": "2.14.1+cpu",
+      "transformers_version": "4.46.1",
+      "auxiliary_tokenizer": {
+        "model": "google/flan-t5-large tokenizer files only; no encoder weights",
+        "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+        "local_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\models\\auxiliary\\flan-t5-large-tokenizer"
+      },
+      "voices": {
+        "en-GB": ["prompt-designed synthetic/robotic voice"]
+      },
+      "smoke_test": {
+        "device": "cpu",
+        "dtype": "float32",
+        "audio_seconds": 7.047,
+        "initialization_ms": 18109,
+        "synthesis_ms": 63195,
+        "real_time_factor": 8.967,
+        "sample_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\parler\\parler-en-gb-robot-smoke-masked.wav",
+        "user_listening": "pending",
+        "en_gb_accent_validation": "pending"
+      },
+      "status": "cpu_smoke_passed_user_listening_and_en_gb_validation_pending_gpu_pending"
+    },
+    {
+      "id": "tts-07-piper-en-gb-alan",
+      "model": "rhasspy/piper-voices en/en_GB/alan/medium",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_GB/alan/medium",
+      "source_revision": "v1.0.0",
+      "license": "MIT repository/model metadata; training dataset license must be verified",
+      "sha256": "0a309668932205e762801f1efc2736cd4b0120329622adf62be09e56339d3330",
+      "runtime": "piper-tts",
+      "runtime_version": "1.8.0",
+      "python_runtime": "3.12",
+      "voice": "en_GB-alan-medium (en-gb-x-rp phonemizer voice)",
+      "model_size_bytes": 63201294,
+      "smoke_test": {
+        "device": "cpu",
+        "audio_seconds": 8.278,
+        "initialization_ms": 4897,
+        "synthesis_ms": 918,
+        "real_time_factor": 0.111,
+        "sample_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\piper\\en-gb-alan-butler-demo.wav",
+        "user_listening": "user_likes_voice_provisional_favorite_for_english",
+        "en_gb_quality_validation": "user likes timbre; formal pronunciation score pending",
+        "training_dataset_license_validation": "pending"
+      },
+      "status": "cpu_smoke_passed_user_likes_provisional_english_favorite"
+    },
+    {
+      "id": "tts-08-espeak-ng-rp",
+      "model": "eSpeak NG formant synthesizer",
+      "source": "https://github.com/espeak-ng/espeak-ng",
+      "source_revision": "1.52.0 (installed system runtime)",
+      "license": "GPL-3.0",
+      "runtime": "eSpeak NG",
+      "runtime_version": "1.52.0",
+      "voice": "en-gb-x-rp",
+      "model_size_bytes": 0,
+      "smoke_test": {
+        "device": "cpu",
+        "speed_wpm": 145,
+        "pitch": 35,
+        "amplitude": 160,
+        "audio_seconds": 9.173,
+        "synthesis_ms_including_process_start": 243,
+        "real_time_factor": 0.026,
+        "sample_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\espeak\\en-gb-rp-robot-demo.wav",
+        "user_listening": "user_finds_it_too_artificial_for_requested_effect",
+        "artifact_retained": false
+      },
+      "status": "cpu_smoke_passed_rejected_for_requested_style_kept_as_extreme_reference"
+    },
+    {
+      "id": "tts-09-melotts-en-br",
+      "model": "MeloTTS English British (EN-BR)",
+      "source": "https://github.com/myshell-ai/MeloTTS",
+      "source_revision": "209145371cff8fc3bd60d7be902ea69cbdb7965a",
+      "license": "MIT",
+      "runtime": "MeloTTS",
+      "python_runtime": "3.10.22",
+      "torch_version": "2.5.1+cpu",
+      "voice": "EN-BR",
+      "cpu_realtime_claim": true,
+      "cpu_threads": 6,
+      "model_repository": "myshell-ai/MeloTTS-English",
+      "model_revision": "bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef",
+      "checkpoint_size_bytes": 207860748,
+      "model_cache_size_bytes": 661513692,
+      "model_cache_gib": 0.616,
+      "model_cache_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\models\\melotts",
+      "smoke_test": {
+        "device": "cpu",
+        "audio_seconds": 6.853,
+        "sample_rate": 44100,
+        "model_load_ms": 6140,
+        "first_inference_warmup_ms": 28821,
+        "measured_runs_ms": [7537, 8199, 5201],
+        "median_synthesis_ms": 7537,
+        "mean_synthesis_ms": 6979,
+        "real_time_factor_median": 1.1,
+        "sample_path": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\melotts\\en-br-melotts-smoke.wav",
+        "user_listening": "user_not_convinced_model_rejected",
+        "artifact_retained": false,
+        "streaming_or_ttfb_tested": false
+      },
+      "evaluation_note": "CPU full-WAV synthesis was slightly slower than real time; user was not convinced by the voice and requested deletion of the checkpoint, cache, source clone, and demo.",
+      "artifact_retained": false,
+      "cleanup_bytes": {
+        "model_cache": 661513692,
+        "demo_wav": 604518,
+        "temporary_source_clone": 22691983
+      },
+      "status": "cpu_smoke_passed_user_rejected_model_and_demo_deleted"
+    }
+  ],
+  "audio_postprocessing_tests": [
+    {
+      "source_sample": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\piper\\en-gb-alan-butler-demo.wav",
+      "method": "numpy-only peaking EQ, amplitude and ring modulation, optional short reflection; no voice/model changes",
+      "script": "scripts/voice_evaluation/process_robotic_voice.py",
+      "profiles": [
+        {
+          "name": "subtle",
+          "eq_center_hz": 2100.0,
+          "eq_gain_db": 1.2,
+          "eq_q": 0.8,
+          "modulation_hz": 38.0,
+          "modulation_depth": 0.035,
+          "reflection_ms": 0,
+          "reflection_mix": 0.0,
+          "processing_ms": 171,
+          "audio_seconds": 8.278,
+          "real_time_factor": 0.021,
+          "output": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\piper\\processed\\en-gb-alan-ai-subtle.wav",
+          "user_listening": "user_said_previous_effect_was_not_noticeable",
+          "artifact_retained": false
+        },
+        {
+          "name": "metallic",
+          "eq_center_hz": 2500.0,
+          "eq_gain_db": 2.0,
+          "eq_q": 0.9,
+          "modulation_hz": 52.0,
+          "modulation_depth": 0.07,
+          "reflection_ms": 17.0,
+          "reflection_mix": 0.025,
+          "processing_ms": 178,
+          "audio_seconds": 8.278,
+          "real_time_factor": 0.021,
+          "output": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\piper\\processed\\en-gb-alan-ai-metallic.wav",
+          "user_listening": "user_said_previous_effect_was_not_noticeable",
+          "artifact_retained": false
+        },
+        {
+          "name": "metallic-strong",
+          "eq_center_hz": 2850.0,
+          "eq_gain_db": 2.8,
+          "eq_q": 1.15,
+          "modulation_hz": 54.0,
+          "modulation_depth": 0.1,
+          "ring_modulation_hz": 68.0,
+          "ring_modulation_mix": 0.16,
+          "reflection_ms": 15.0,
+          "reflection_mix": 0.06,
+          "processing_ms": 177,
+          "audio_seconds": 8.278,
+          "real_time_factor": 0.021,
+          "output": "%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\piper\\processed\\en-gb-alan-ai-metallic-strong.wav",
+          "user_listening": "pending",
+          "artifact_retained": true
+        }
+      ]
+    }
+  ],
+  "stt_candidates": [
+    {
+      "id": "stt-01-faster-whisper-turbo",
+      "model": "turbo",
+      "runtime": "faster-whisper",
+      "runtime_version": "1.2.1",
+      "ctranslate2_version": "4.8.2",
+      "pyav_version": "18.0.0",
+      "python_runtime": "3.12",
+      "device_tested": "cpu",
+      "compute_type_tested": "int8",
+      "weights_source": "dropbox-dash/faster-whisper-large-v3-turbo",
+      "weights_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+      "license": "MIT",
+      "status": "cpu_smoke_passed_both_languages_latency_target_failed_gpu_pending"
+    },
+    {
+      "id": "stt-02-faster-whisper-large-v3",
+      "model": "large-v3",
+      "runtime": "faster-whisper",
+      "runtime_version": "1.2.1",
+      "ctranslate2_version": "4.8.2",
+      "pyav_version": "18.0.0",
+      "python_runtime": "3.12",
+      "source": "https://github.com/SYSTRAN/faster-whisper",
+      "weights_source": "Systran/faster-whisper-large-v3",
+      "weights_revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+      "license": "MIT",
+      "device_tested": "cpu",
+      "compute_type_tested": "int8",
+      "status": "cpu_smoke_passed_spanish_latency_target_failed_gpu_pending"
+    }
+  ]
+}

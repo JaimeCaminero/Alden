@@ -12,6 +12,10 @@ All required decisions are accepted. See ADRs 0001–0011 in this directory.
 
 12. [0012 — Runtime LLM local](0012-local-llm-runtime.md)
 
+## Milestone 2 decisions
+
+13. [0013 — Evaluación aislada de runtimes de voz](0013-voice-runtime-evaluation.md)
+
 ## Decisions to make before later milestones
 
 These do not block Milestone 0 but should be resolved before their related
