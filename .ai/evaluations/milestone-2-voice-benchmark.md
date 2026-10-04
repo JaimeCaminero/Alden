@@ -269,6 +269,32 @@ El script reproducible es `scripts/voice_evaluation/process_robotic_voice.py`.
 Estos tiempos corresponden al postprocesado del WAV completo, no a una prueba
 de TTFB con procesamiento por bloques.
 
+### Prosodia — comparación `noise_w_scale` de Piper Alan
+
+Se generó la misma frase con el entorno aislado `piper-tts 1.8.0` y la voz
+`en_GB-alan-medium`. La variante base usó los valores del JSON de la voz
+(`noise_scale=0.667`, `length_scale=1.0`, `noise_w=0.8`); las otras dos
+modificaron únicamente `noise_w_scale` a `0.9` y `1.0`.
+
+Frase: “Good Night Sir. How May I help you in this wonderful night?”
+
+| Variante | `noise_w_scale` | Audio | Síntesis | RTF | Escucha |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `default` | 0.8 (modelo) | 3,820 s | 429 ms | 0,112 | Referencia; sin diferencia perceptible frente a las variantes |
+| `noise-w-0.9` | 0.9 | 3,924 s | 290 ms | 0,074 | El usuario no aprecia una diferencia relevante |
+| `noise-w-1.0` | 1.0 | 3,994 s | 281 ms | 0,070 | El usuario no aprecia una diferencia relevante |
+
+El generador reproducible es `scripts/voice_evaluation/compare_piper_noise_w_scale.py`.
+Los WAV se guardan fuera del repositorio bajo
+`%USERPROFILE%\\.local\\alden\\voice-evaluation\\outputs\\piper\\noise-w-scale`.
+Todas las demás opciones quedan en sus valores predeterminados; `noise_w_scale`
+puede variar la duración de fonemas, no asignar énfasis o una curva de tono a
+palabras concretas. La síntesis de la primera muestra incluye el coste de la
+primera inferencia (posible calentamiento); estos tiempos no deben interpretarse
+como que aumentar `noise_w_scale` acelera la generación. Se conserva el valor
+predeterminado `0.8`; esta opción no se considera útil para lograr una entonación
+perceptiblemente más expresiva en Alan.
+
 ### TTS-09 — MeloTTS `EN-BR`
 
 Prueba de humo CPU aislada en Docker Desktop, sin GPU ni cambios a los
