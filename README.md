@@ -45,10 +45,11 @@ To run the full local stack:
 docker compose up --build
 ```
 
-Apply migrations explicitly after a new deployment or schema change:
+Apply migrations explicitly from the local `uv` environment after a new
+deployment or schema change:
 
 ```powershell
-docker compose run --rm api uv run alembic upgrade head
+uv run alembic upgrade head
 ```
 
 ## Specification and decisions
