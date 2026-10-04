@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling and OS
+.idea/
+.vscode/
+*.log
+Thumbs.db
+
+# Docker volumes
+postgres-data/

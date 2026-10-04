@@ -1,0 +1,32 @@
+services:
+  api:
+    build:
+      context: .
+    environment:
+      ALDEN_DATABASE_URL: postgresql+asyncpg://alden:alden@db:5432/alden
+      ALDEN_ENVIRONMENT: development
+      ALDEN_LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.6
+    environment:
+      POSTGRES_DB: alden
+      POSTGRES_USER: alden
+      POSTGRES_PASSWORD: alden
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alden -d alden"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
