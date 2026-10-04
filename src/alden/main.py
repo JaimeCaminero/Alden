@@ -11,10 +11,14 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import Response
 from starlette.middleware.base import RequestResponseEndpoint
 
+from alden.api.conversations import conversation_router
 from alden.api.errors import AldenError, problem_response
 from alden.api.routes import health_router
+from alden.application.conversation_service import ConversationService
 from alden.config import Settings, get_settings
+from alden.infrastructure.conversation_repository import SqlAlchemyConversationRepository
 from alden.infrastructure.database import DatabaseHealth, SqlAlchemyDatabaseHealth
+from alden.infrastructure.llama_cpp_provider import LlamaCppProvider
 from alden.logging import configure_logging
 
 logger = logging.getLogger(__name__)
@@ -30,6 +34,7 @@ def _request_id(request: Request, header_name: str) -> str:
 def create_app(
     settings: Settings | None = None,
     database_health: DatabaseHealth | None = None,
+    conversation_service: ConversationService | None = None,
 ) -> FastAPI:
     """Create a configured app, allowing controlled dependency injection in tests."""
 
@@ -38,15 +43,32 @@ def create_app(
     resolved_database_health = database_health or SqlAlchemyDatabaseHealth(
         resolved_settings.database_url
     )
+    resolved_conversation_service = conversation_service
+    if resolved_conversation_service is None and isinstance(
+        resolved_database_health, SqlAlchemyDatabaseHealth
+    ):
+        resolved_conversation_service = ConversationService(
+            SqlAlchemyConversationRepository(resolved_database_health.engine),
+            LlamaCppProvider(
+                resolved_settings.llm_base_url,
+                resolved_settings.llm_model_name,
+                resolved_settings.llm_timeout_seconds,
+                resolved_settings.system_prompt,
+            ),
+            resolved_settings.conversation_context_token_limit,
+        )
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         yield
         await resolved_database_health.close()
 
-    app = FastAPI(title="ALDEN", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="ALDEN", version="0.2.0", lifespan=lifespan)
     app.state.database_health = resolved_database_health
     app.include_router(health_router)
+    if resolved_conversation_service is not None:
+        app.state.conversation_service = resolved_conversation_service
+        app.include_router(conversation_router)
 
     @app.middleware("http")
     async def request_context(request: Request, call_next: RequestResponseEndpoint) -> Response:

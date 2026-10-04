@@ -22,6 +22,12 @@ class SqlAlchemyDatabaseHealth:
     def __init__(self, database_url: str) -> None:
         self._engine: AsyncEngine = create_async_engine(database_url, pool_pre_ping=True)
 
+    @property
+    def engine(self) -> AsyncEngine:
+        """Expose the shared engine to PostgreSQL repositories."""
+
+        return self._engine
+
     async def is_ready(self) -> bool:
         try:
             async with self._engine.connect() as connection:

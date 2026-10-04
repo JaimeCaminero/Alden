@@ -23,9 +23,19 @@ def test_migrations_apply_to_a_clean_postgresql_database() -> None:
             try:
                 async with engine.connect() as connection:
                     result = await connection.execute(
-                        text("SELECT to_regclass('public.service_metadata')")
+                        text(
+                            "SELECT to_regclass('public.service_metadata'), "
+                            "to_regclass('public.conversations'), "
+                            "to_regclass('public.messages'), "
+                            "to_regclass('public.generations')"
+                        )
                     )
-                    return result.scalar_one() == "service_metadata"
+                    return result.one() == (
+                        "service_metadata",
+                        "conversations",
+                        "messages",
+                        "generations",
+                    )
             finally:
                 await engine.dispose()
 

@@ -6,6 +6,9 @@ services:
       ALDEN_DATABASE_URL: postgresql+asyncpg://alden:alden@db:5432/alden
       ALDEN_ENVIRONMENT: development
       ALDEN_LOG_LEVEL: INFO
+      # Docker Desktop resolves this name to the Windows host, where llama-server runs.
+      ALDEN_LLM_BASE_URL: http://host.docker.internal:8080
+      ALDEN_LLM_MODEL_NAME: Qwen/Qwen3-8B-GGUF:Q4_K_M
     ports:
       - "8000:8000"
     depends_on:

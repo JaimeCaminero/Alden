@@ -8,6 +8,10 @@ reverse or shapes a later milestone. Use filenames such as
 
 All required decisions are accepted. See ADRs 0001–0011 in this directory.
 
+## Milestone 1 decisions
+
+12. [0012 — Runtime LLM local](0012-local-llm-runtime.md)
+
 ## Decisions to make before later milestones
 
 These do not block Milestone 0 but should be resolved before their related
